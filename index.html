@@ -175,6 +175,17 @@ body{background:#F6F8FB}
 [data-theme=dark] .shot{border-color:#26364D}
 [data-theme=dark] .portrait{background:#152238}
 [data-theme=dark] .steps li::before{color:#13233A}
+
+.for-dark{display:none}[data-theme=dark] .for-dark{display:block}[data-theme=dark] .for-light{display:none}
+[data-theme=dark] .hero .spec{background:#16253D;color:#E6ECF4;border:1px solid rgba(255,224,102,.28);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+[data-theme=dark] .hero .spec dt,[data-theme=dark] .hero .spec h3{color:#9DAEC4}
+[data-theme=dark] .hero .spec .ok{color:#5CC08F}
+[data-theme=dark] .hero .btn.primary{box-shadow:none}
+[data-theme=dark] .shot{background:#13203A}
+[data-theme=dark] .more a{background:#152238;border-color:#26364D}
+[data-theme=dark] .more a:hover{border-color:#9DAEC4}
+[data-theme=dark] .case .kind{background:#152238;border-color:#26364D;color:#C9D4E3}
+[data-theme=dark] .note{filter:saturate(.8) brightness(.95)}
 @media (max-width:960px){
 .hero-grid,.about-grid,.case,.sec-head{grid-template-columns:1fr}
 .board{height:440px;max-width:460px}
@@ -288,7 +299,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Order-Returns-BA-Case-Study">Read the case study</a>
 </div>
 <div class="story rv">
-<figure class="shot"><img src="ba.svg" alt="Target impact, days saved per step and the sprint plan for the returns redesign" width="960" height="560" loading="lazy"></figure>
+<figure class="shot"><img class="for-dark" src="ba-dark.svg" alt="" width="960" height="560" loading="lazy" aria-hidden="true"><img class="for-light" src="ba.svg" alt="Target impact, days saved per step and the sprint plan for the returns redesign" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>Refunds at an online retailer took 9.4 days, and 38% of support tickets were customers asking where their money was.</p>
 <p><span class="lab">What I did</span>Interviewed support, warehouse and finance, mapped the as-is flow, found four root causes and wrote a signed-off BRD. Then turned it into 12 user stories with acceptance criteria, a Jira backlog over 3 sprints and a UAT plan.</p>
 <div class="result"><div><b>≤ 4 days</b><span>target refund time</span></div><div><b>−50%</b><span>refund-status tickets</span></div><div><b>12</b><span>stories, MoSCoW ranked</span></div></div>
@@ -302,7 +313,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Enrollment-Funnel-PowerBI-Dashboard">Read the case study</a>
 </div>
 <div class="story rv">
-<figure class="shot"><img src="pbi.svg" alt="Funnel dashboard preview with KPI cards, funnel by stage and conversion by source" width="960" height="560" loading="lazy"></figure>
+<figure class="shot"><img class="for-dark" src="pbi-dark.svg" alt="" width="960" height="560" loading="lazy" aria-hidden="true"><img class="for-light" src="pbi.svg" alt="Funnel dashboard preview with KPI cards, funnel by stage and conversion by source" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>An admissions team had plenty of leads across 5 markets but too few enrolments, and no shared view of why.</p>
 <p><span class="lab">What I did</span>Agreed KPI definitions with stakeholders first, then built the model and measures: conversion at every stage, offer speed against a 21-day SLA and tuition per lead by source.</p>
 <div class="result"><div><b>57%</b><span>of leads never apply</span></div><div><b>3×</b><span>better conversion from referrals</span></div></div>
@@ -316,7 +327,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Sales-Performance-SQL-Analysis">Read the case study</a>
 </div>
 <div class="story rv">
-<figure class="shot"><img src="sql.svg" alt="SQL results preview with KPIs, profit by category and margin by discount band" width="960" height="560" loading="lazy"></figure>
+<figure class="shot"><img class="for-dark" src="sql-dark.svg" alt="" width="960" height="560" loading="lazy" aria-hidden="true"><img class="for-light" src="sql.svg" alt="SQL results preview with KPIs, profit by category and margin by discount band" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>Leadership planned next year on revenue alone, without knowing which categories, discounts and customers drive profit.</p>
 <p><span class="lab">What I did</span>Answered 10 business questions in SQL across a year of orders and turned each answer into a recommendation on category focus, discount caps and loyalty.</p>
 <div class="result"><div><b>39% → 16%</b><span>margin above 20% discount</span></div><div><b>86%</b><span>of revenue from repeat buyers</span></div></div>
@@ -330,7 +341,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Retail-Inventory-Excel-Dashboard">Read the case study</a>
 </div>
 <div class="story rv">
-<figure class="shot"><img src="xls.svg" alt="Excel dashboard preview with KPI cards, revenue by category and stock status" width="960" height="560" loading="lazy"></figure>
+<figure class="shot"><img class="for-dark" src="xls-dark.svg" alt="" width="960" height="560" loading="lazy" aria-hidden="true"><img class="for-light" src="xls.svg" alt="Excel dashboard preview with KPI cards, revenue by category and stock status" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>Managers at a 4-store retailer reordered by gut feel, so staples ran out while slow stock sat for months.</p>
 <p><span class="lab">What I did</span>Built a workbook they already know how to use: a store filter, days of cover, reorder points from supplier lead times and a reorder list that fills itself.</p>
 <div class="result"><div><b>4</b><span>SKUs flagged before stock-out</span></div><div><b>₹21.5K</b><span>found tied up in overstock</span></div></div>
