@@ -352,6 +352,7 @@ tl.to('.hero .rv',{opacity:1,y:0,duration:.9,stagger:.12})
 .to('.note',{x:function(i){return [40,-60,20][i]},y:function(i){return [120,60,-30][i]},scale:.62,opacity:0,duration:.7,stagger:.08,ease:'power2.in'},'+=.9')
 .fromTo('.spec',{opacity:0,y:30,scale:.96},{opacity:1,y:0,scale:1,duration:.8},'-=.25')
 .add(function(){document.querySelector('.hero .mk').classList.add('on')},'-=.4');
+if(innerWidth<=960){tl.to('.board',{height:function(){return document.querySelector('.spec').offsetHeight+16},duration:.6,ease:'power2.inOut'},'-=.5');}
 gsap.utils.toArray('section .rv').forEach(function(el){
 gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
 });
