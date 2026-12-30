@@ -83,6 +83,10 @@ section{position:relative}
 .case .open:hover{border-color:var(--marker)}
 .story{display:grid;gap:18px}
 .story p{max-width:56ch}
+.shot{margin:0 0 6px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+.shot img{width:100%;height:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .story .lab{font-weight:700;display:block;font-size:15.5px;color:var(--slate);margin-bottom:2px}
 .result{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px;padding-top:20px;border-top:1px dashed var(--rule)}
 .result div b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1;font-weight:800}
@@ -238,6 +242,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Order-Returns-BA-Case-Study">Read the case study</a>
 </div>
 <div class="story rv">
+<figure class="shot"><img src="ba.svg" alt="Target impact, days saved per step and the sprint plan for the returns redesign" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>Refunds at an online retailer took 9.4 days, and 38% of support tickets were customers asking where their money was.</p>
 <p><span class="lab">What I did</span>Interviewed support, warehouse and finance, mapped the as-is flow, found four root causes and wrote a signed-off BRD. Then turned it into 12 user stories with acceptance criteria, a Jira backlog over 3 sprints and a UAT plan.</p>
 <div class="result"><div><b>≤ 4 days</b><span>target refund time</span></div><div><b>−50%</b><span>refund-status tickets</span></div><div><b>12</b><span>stories, MoSCoW ranked</span></div></div>
@@ -251,6 +256,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Enrollment-Funnel-PowerBI-Dashboard">Read the case study</a>
 </div>
 <div class="story rv">
+<figure class="shot"><img src="pbi.svg" alt="Funnel dashboard preview with KPI cards, funnel by stage and conversion by source" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>An admissions team had plenty of leads across 5 markets but too few enrolments, and no shared view of why.</p>
 <p><span class="lab">What I did</span>Agreed KPI definitions with stakeholders first, then built the model and measures: conversion at every stage, offer speed against a 21-day SLA and tuition per lead by source.</p>
 <div class="result"><div><b>57%</b><span>of leads never apply</span></div><div><b>3×</b><span>better conversion from referrals</span></div></div>
@@ -264,6 +270,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Sales-Performance-SQL-Analysis">Read the case study</a>
 </div>
 <div class="story rv">
+<figure class="shot"><img src="sql.svg" alt="SQL results preview with KPIs, profit by category and margin by discount band" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>Leadership planned next year on revenue alone, without knowing which categories, discounts and customers drive profit.</p>
 <p><span class="lab">What I did</span>Answered 10 business questions in SQL across a year of orders and turned each answer into a recommendation on category focus, discount caps and loyalty.</p>
 <div class="result"><div><b>39% → 16%</b><span>margin above 20% discount</span></div><div><b>86%</b><span>of revenue from repeat buyers</span></div></div>
@@ -277,6 +284,7 @@ body{font-size:17px}
 <a class="open" href="https://github.com/Premveer-Analytics/Retail-Inventory-Excel-Dashboard">Read the case study</a>
 </div>
 <div class="story rv">
+<figure class="shot"><img src="xls.svg" alt="Excel dashboard preview with KPI cards, revenue by category and stock status" width="960" height="560" loading="lazy"></figure>
 <p><span class="lab">Problem</span>Managers at a 4-store retailer reordered by gut feel, so staples ran out while slow stock sat for months.</p>
 <p><span class="lab">What I did</span>Built a workbook they already know how to use: a store filter, days of cover, reorder points from supplier lead times and a reorder list that fills itself.</p>
 <div class="result"><div><b>4</b><span>SKUs flagged before stock-out</span></div><div><b>₹21.5K</b><span>found tied up in overstock</span></div></div>
@@ -365,6 +373,7 @@ body{font-size:17px}
 </div>
 </section>
 </main>
+<div class="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -373,6 +382,7 @@ body{font-size:17px}
 var body=document.body;body.classList.remove('no-js');
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var nav=document.querySelector('.nav');
+document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener('click',function(){var m=a.getAttribute('href').slice(7),t=document.querySelector('.toast');try{navigator.clipboard.writeText(m)}catch(e){}t.textContent='Email address copied: '+m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3200)})});
 addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>20)},{passive:true});
 if(reduced||!window.gsap||!window.ScrollTrigger){body.classList.add('reduced');return;}
 gsap.registerPlugin(ScrollTrigger);
