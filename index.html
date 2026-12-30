@@ -33,7 +33,7 @@ img{display:block;max-width:100%}
 .nav ul a{text-decoration:none;font-size:16px;color:var(--slate);transition:color .2s}
 .nav ul a:hover{color:var(--ink)}
 .nav .cv{color:var(--ink);font-weight:600;border-bottom:2px solid var(--marker)}
-.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px}
+.hero{min-height:min(100svh,900px);display:flex;align-items:center;padding:112px 0 48px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,88px);align-items:center}
 .hello{font-size:19px;color:var(--slate);margin-bottom:22px}
 .hero h1{font-size:clamp(42px,6.4vw,86px);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:13ch}
@@ -61,8 +61,8 @@ img{display:block;max-width:100%}
 .flow path{fill:none;stroke:var(--ink);stroke-width:2}
 .flow .bg{stroke:var(--rule)}
 section{position:relative}
-.sec{padding:clamp(80px,11vw,150px) 0}
-.sec-head{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sec{padding:clamp(56px,7vw,96px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .sec-head h2{font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:800}
 .sec-head p{color:var(--slate);max-width:52ch;font-size:19px}
 .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:start}
@@ -87,11 +87,18 @@ section{position:relative}
 .result{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px;padding-top:20px;border-top:1px dashed var(--rule)}
 .result div b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1;font-weight:800}
 .result div span{font-size:14.5px;color:var(--slate)}
-.more{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.more-h{margin-top:48px;margin-bottom:16px;font-size:20px;font-weight:750}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .more a{display:block;padding:22px 24px;border-radius:16px;background:var(--white);text-decoration:none;border:1px solid var(--rule);transition:border-color .2s,transform .2s}
 .more a:hover{border-color:var(--ink);transform:translateY(-2px)}
 .more b{display:block;font-size:19px;margin-bottom:4px}
 .more span{color:var(--slate);font-size:16px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0 20px;counter-reset:s}
+.steps li{border-top:1.5px solid var(--ink);padding-top:0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--marker);border:1.5px solid var(--ink);font-weight:800;font-size:16px;margin:-18px 0 18px}
+.steps h3{font-size:20px;line-height:1.2;font-weight:750;margin-bottom:8px}
+.steps p{color:var(--slate);font-size:16px}
+.steps .out{margin-top:12px;font-size:15px;font-weight:650;color:var(--ink)}
 .timeline{list-style:none;position:relative}
 .timeline>li{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:34px 0;border-top:1.5px solid var(--rule)}
 .timeline>li:last-child{border-bottom:1.5px solid var(--rule)}
@@ -105,11 +112,11 @@ section{position:relative}
 .kit h3{font-size:18px;font-weight:750;padding-bottom:12px;margin-bottom:14px;border-bottom:1.5px solid var(--ink)}
 .kit ul{list-style:none}
 .kit li{padding:6px 0;font-size:17px}
-.creds{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.creds{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .creds h3{font-size:18px;font-weight:750;margin-bottom:12px}
 .creds p{margin-bottom:8px}
 .creds span{color:var(--slate);display:block;font-size:16px}
-.contact{background:var(--ink);color:var(--white);padding:clamp(90px,12vw,160px) 0 48px;margin-top:40px}
+.contact{background:var(--ink);color:var(--white);padding:clamp(72px,10vw,128px) 0 40px;margin-top:24px}
 .contact h2{font-size:clamp(40px,7vw,104px);line-height:.98;letter-spacing:-.04em;font-weight:800;max-width:14ch}
 .contact .mail{display:inline-block;margin-top:40px;font-size:clamp(22px,3vw,38px);font-weight:650;text-decoration:none;border-bottom:3px solid var(--marker);padding-bottom:4px}
 .contact .links{margin-top:44px;display:flex;gap:28px;flex-wrap:wrap;font-size:18px}
@@ -122,6 +129,8 @@ section{position:relative}
 .hero-grid,.about-grid,.case,.sec-head{grid-template-columns:1fr}
 .board{height:440px;max-width:460px}
 .kit{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr 1fr;gap:40px 24px}
+.more{grid-template-columns:1fr 1fr}
 .timeline>li{grid-template-columns:1fr;gap:10px}
 .nav ul{gap:18px}
 .nav ul li.hide-s{display:none}
@@ -130,7 +139,9 @@ section{position:relative}
 @media (max-width:620px){
 body{font-size:17px}
 .facts{grid-template-columns:1fr}
-.more,.creds{grid-template-columns:1fr}
+.more,.creds,.steps{grid-template-columns:1fr}
+.hero{min-height:auto;padding-top:104px}
+.sec-head h2{font-size:34px}
 .kit{grid-template-columns:1fr}
 .note{width:180px;font-size:18px}
 .flow{display:none}
@@ -147,6 +158,7 @@ body{font-size:17px}
 <a class="brand" href="#top">Premveer Yadav</a>
 <ul>
 <li class="hide-m"><a href="#about">About</a></li>
+<li class="hide-s hide-m"><a href="#process">Process</a></li>
 <li><a href="#work">Work</a></li>
 <li class="hide-s hide-m"><a href="#experience">Experience</a></li>
 <li class="hide-s hide-m"><a href="#toolkit">Toolkit</a></li>
@@ -195,6 +207,21 @@ body{font-size:17px}
 <div><b data-count="500" data-suffix="+">500+</b><span>universities covered by the data model I defined</span></div>
 </div>
 </div>
+</div>
+</section>
+<section id="process" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="rv">How I work</h2>
+<p class="rv">The same five steps sit behind every project here, from a vague question to a number that moved.</p>
+</div>
+<ol class="steps">
+<li class="rv"><h3>Understand the question</h3><p>Talk to the people closest to the problem and agree what success looks like.</p><p class="out">Stakeholder notes, problem statement</p></li>
+<li class="rv"><h3>Map how it works today</h3><p>Walk the real process, find where time and money leak and trace them to root causes.</p><p class="out">As-is map, gap analysis</p></li>
+<li class="rv"><h3>Define what to build</h3><p>Write requirements a team can build and test, with KPIs that prove it worked.</p><p class="out">BRD, user stories, KPI definitions</p></li>
+<li class="rv"><h3>Build and validate</h3><p>Work through sprints with the team and test with real users before anything goes live.</p><p class="out">Jira backlog, UAT sign-off</p></li>
+<li class="rv"><h3>Measure the outcome</h3><p>Report on the KPIs after launch so leaders see what changed and decide what comes next.</p><p class="out">Dashboards, business case</p></li>
+</ol>
 </div>
 </section>
 <section id="work" class="sec">
@@ -255,9 +282,14 @@ body{font-size:17px}
 <div class="result"><div><b>4</b><span>SKUs flagged before stock-out</span></div><div><b>₹21.5K</b><span>found tied up in overstock</span></div></div>
 </div>
 </article>
+<h3 class="more-h rv">More analysis work</h3>
 <div class="more">
 <a class="rv" href="https://github.com/Premveer-Analytics/QCommerce-India-Case-Study"><b>Rise of Q-commerce in India</b><span>1,900+ orders analysed to find 3 levers for higher order value. Python, Excel.</span></a>
 <a class="rv" href="https://github.com/Premveer-Analytics/Used-Cars-Market-Analysis"><b>Used cars market analysis</b><span>15,400+ listings showing what drives resale price. SQL, Power BI.</span></a>
+<a class="rv" href="https://github.com/Premveer-Analytics/Global-Superstore-Sales-Analysis-PowerBI"><b>Global Superstore sales</b><span>Dashboards on regional sales, profit-driving categories and inventory. Power BI.</span></a>
+<a class="rv" href="https://github.com/Premveer-Analytics/Layoffs-Data-Project-SQL"><b>Global layoffs analysis</b><span>Cleaned and analysed layoffs by industry, company and time. SQL.</span></a>
+<a class="rv" href="https://github.com/Premveer-Analytics/International-Debt-SQL-Analysis"><b>International debt analysis</b><span>Country-wise debt totals and key indicators. SQL.</span></a>
+<a class="rv" href="https://github.com/Premveer-Analytics"><b>Everything on GitHub</b><span>Queries, models, documents and data for every project.</span></a>
 </div>
 </div>
 </section>
