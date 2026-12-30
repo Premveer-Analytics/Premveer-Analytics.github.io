@@ -129,6 +129,31 @@ section{position:relative}
 .foot{margin-top:110px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px;opacity:.7}
 .rv{opacity:0;transform:translateY(28px)}
 .no-js .rv,.reduced .rv{opacity:1;transform:none}
+
+/* visual refresh */
+body{background:#F6F8FB}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1100px 560px at 88% 18%,rgba(255,224,102,.12),transparent 60%),radial-gradient(900px 520px at 6% 96%,rgba(96,140,210,.28),transparent 60%),#13233A}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 95%);mask-image:linear-gradient(180deg,#000 35%,transparent 95%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .hello{color:#AFC0D6}
+.hero h1{color:#fff}
+.hero h1 .q{color:var(--marker)}
+.hero p.lede{color:#D3DCE8}
+.hero .mk{background-image:linear-gradient(transparent 60%,rgba(255,224,102,.45) 60%,rgba(255,224,102,.45) 92%,transparent 92%);color:#fff}
+.hero .btn.primary{background:var(--marker);color:#13233A}
+.hero .btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.hero .spec{border:0;box-shadow:8px 8px 0 var(--marker),0 30px 60px -20px rgba(0,0,0,.5)}
+.nav:not(.solid) .brand,.nav:not(.solid) ul a{color:#fff}
+.nav:not(.solid) ul a{opacity:.85}
+.nav:not(.solid) ul a:hover{opacity:1}
+.nav.solid{background:rgba(255,255,255,.94)}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.mono{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--marker);color:#13233A;font-weight:800;font-size:14px;letter-spacing:0}
+#process,#toolkit{background:#fff;border-top:1px solid #E3E8EF;border-bottom:1px solid #E3E8EF}
+.case{border-top-color:#DCE3EC}
+.more a{box-shadow:0 1px 2px rgba(19,35,58,.04)}
+.contact{background:radial-gradient(900px 500px at 90% 10%,rgba(255,224,102,.10),transparent 60%),#13233A}
 @media (max-width:960px){
 .hero-grid,.about-grid,.case,.sec-head{grid-template-columns:1fr}
 .board{height:440px;max-width:460px}
@@ -159,7 +184,7 @@ body{font-size:17px}
 <body class="no-js">
 <nav class="nav" aria-label="Main">
 <div class="wrap">
-<a class="brand" href="#top">Premveer Yadav</a>
+<a class="brand" href="#top"><span class="mono" aria-hidden="true">PY</span>Premveer Yadav</a>
 <ul>
 <li class="hide-m"><a href="#about">About</a></li>
 <li class="hide-s hide-m"><a href="#process">Process</a></li>
@@ -367,7 +392,7 @@ body{font-size:17px}
 <div class="links rv">
 <a href="https://www.linkedin.com/in/premveeryadavofficial/">LinkedIn</a>
 <a href="https://github.com/Premveer-Analytics">GitHub</a>
-<span>Open to Business Analyst roles in Indore, hybrid or remote</span>
+<span>Open to Business Analyst roles across India: on-site, hybrid or remote</span>
 </div>
 <div class="foot"><span>© 2026 Premveer Yadav</span><span>National-level badminton player and 3× Madhya Pradesh champion, off the clock</span></div>
 </div>
